@@ -1,0 +1,1 @@
+../../../../result/StandardOutput/07_wild_rodent_shrew_2024_Microbiome/result/CRR1310180/6_vOTU/vOTU_fa/1678145/GCF_002826445.1_blastn.txt

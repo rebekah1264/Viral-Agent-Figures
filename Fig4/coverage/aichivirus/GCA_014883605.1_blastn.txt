@@ -1,0 +1,1 @@
+../../../../../result/StandardOutput/28_game_animals_China_2022_Cell/result/SRR17509978/6_vOTU/vOTU_fa/72149/GCA_014883605.1_blastn.txt
