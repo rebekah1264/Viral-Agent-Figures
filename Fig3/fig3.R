@@ -5,7 +5,7 @@ df <- data.frame(
            "Canonical\nnames",
            "Alias /\nsynonym table",
            "Chinese\nvocabulary"),
-  entries = c(23866, 23866, 51197, 25361)
+  entries = c(23865, 23865, 51197, 25361)
 )
 
 df$tier <- factor(df$tier, levels = df$tier)
