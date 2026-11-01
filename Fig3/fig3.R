@@ -5,7 +5,7 @@ df <- data.frame(
            "Canonical\nnames",
            "Alias /\nsynonym table",
            "Chinese\nvocabulary"),
-  entries = c(7332, 7332, 27837, 17499)
+  entries = c(23866, 23866, 51197, 25361)
 )
 
 df$tier <- factor(df$tier, levels = df$tier)
@@ -19,8 +19,8 @@ p <- ggplot(df, aes(x = tier, y = entries)) +
            colour = bar_border,
            width = bar_width,
            linewidth = 0.3) +
-  scale_y_continuous(limits = c(0, 32000),
-                     breaks = seq(0, 30000, 10000),
+  scale_y_continuous(limits = c(0, 55000),
+                     #breaks = seq(0, 30000, 10000),
                      expand = c(0, 0)) +
   coord_cartesian(clip = "off") + 
   theme_void(base_family = "Helvetica") +
@@ -83,11 +83,12 @@ ggsave("context_tier.pdf", p,
 
 
 
-###figE,F evaluation of virus name recognition ###
-# Fig E： Input data-the number of yes and no before and after virus linking ----
-fill_blue   <- "#7FA8C9"
-fill_yellow <- "#F0DDAE"
+###e,f测评###
+# ---- 数据：前后两次 hit 的正确(yes)/错误(no)数量与比例 ----
+fill_blue   <- "#7FA8C9"   # 蓝色
+fill_yellow <- "#F0DDAE"   # 与 F9EFDC 相近但更饱和一些的黄色，保证对比度
 
+# ---- 图1：前后 yes/no 比例（分组柱状图）----
 df_ratio <- data.frame(
   group  = factor(rep(c("Before", "After"), each = 2), levels = c("Before", "After")),
   status = factor(rep(c("Correct", "Incorrect"), times = 2), levels = c("Correct", "Incorrect")),
@@ -128,7 +129,7 @@ ggsave("hit_ratio.pdf", p_ratio,
        width = 5, height = 3.5, units = "cm",
        device = cairo_pdf)
 
-# FigF： Before-to-After transition matrix (without any text or numbers, to be added manually later)
+# ---- 图2：Before -> After 转移矩阵（不带任何文字/数字，留给后期手动添加）----
 df_trans <- data.frame(
   before = factor(c("No", "No", "Yes", "Yes"), levels = c("No", "Yes")),
   after  = factor(c("No", "Yes", "No", "Yes"), levels = c("No", "Yes")),
